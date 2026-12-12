@@ -224,6 +224,20 @@ section{position:relative;padding:clamp(5rem,10vw,8rem) 0}
 .photo figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:2.2rem 1.6rem 1.4rem;text-align:center;
   background:linear-gradient(180deg,transparent,rgba(13,5,24,.88));font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--gold-100)}
 
+/* ---------- Blended cut-out photo ---------- */
+.split-wide{grid-template-columns:.85fr 1.25fr}
+.blend-wrap{position:relative;display:grid;place-items:center}
+.blend-wrap::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;z-index:-1;
+  background:radial-gradient(closest-side,rgba(183,124,255,.38),rgba(106,61,191,.18) 55%,transparent);filter:blur(30px)}
+.blend-wrap::after{content:"";position:absolute;left:12%;right:12%;bottom:-2%;height:12%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(230,194,98,.28),transparent);filter:blur(18px)}
+.blend-photo{width:112%;max-width:none;height:auto;opacity:.94;
+  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 48%,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%);
+  mask-image:radial-gradient(ellipse 72% 70% at 50% 48%,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%);
+  filter:drop-shadow(0 0 28px rgba(183,124,255,.35)) saturate(1.05);
+  animation:floaty 9s ease-in-out infinite}
+@media (max-width:900px){.split-wide{grid-template-columns:1fr}.blend-photo{width:100%}}
+
 /* ---------- Split / feature ---------- */
 .split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
 @media (max-width:900px){.split{grid-template-columns:1fr}}
