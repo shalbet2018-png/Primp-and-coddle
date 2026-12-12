@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu &amp; Prices | Primp &amp; Coddle Beauty Bar</title>
+<meta name="description" content="The full Primp & Coddle service menu with prices: nails, massage, hammam, waxing, facials, laser hair removal, cosmetic treatments and lashes.">
+<meta name="theme-color" content="#160829">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="services">
+<canvas id="bg3d" aria-hidden="true"></canvas>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow reveal">Service Menu</span>
+      <h1 class="reveal d1">The <em class="gold-text">Menu</em></h1>
+      <p class="lead reveal d2" style="margin:0 auto">Every treatment and every price in one place. Tap <span class="neon-gold">Book</span> on any service to reserve it on WhatsApp.</p>
+    </div>
+  </section>
+
+  <div class="menu-tools">
+    <div class="container tools-row">
+      <div class="chips" id="chips"></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search treatments…" aria-label="Search treatments">
+      </label>
+    </div>
+  </div>
+
+  <div class="container" id="menu"></div>
+  <p class="empty container" id="empty">No treatments match your search. Try “facial”, “lash” or “massage”.</p>
+
+  <section style="padding-top:2rem">
+    <div class="container">
+      <div class="band center reveal">
+        <span class="eyebrow">Not sure what to choose?</span>
+        <h2 class="section-title">Let us <em class="gold-text">guide</em> you</h2>
+        <p class="lead">Tell us your skin or body goals and our team will recommend the right treatment for you.</p>
+        <div class="hero-actions" style="margin-top:2rem">
+          <a class="btn btn-gold js-wa" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          <a class="btn btn-ghost" href="assets/price-list.pdf" target="_blank">Download Price List (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/bg3d.js"></script>
+<script>
+(function(){
+  const menu = document.getElementById('menu');
+  const chips = document.getElementById('chips');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  chips.innerHTML = '<button class="chip active" data-id="all">All</button>' +
+    PC_MENU.map(c => `<button class="chip" data-id="${c.id}">${esc(c.title)}</button>`).join('');
+
+  menu.innerHTML = PC_MENU.map(cat => `
+    <div class="menu-cat" id="${cat.id}" data-cat="${cat.id}">
+      <div class="menu-cat-head reveal">
+        <h2><small>${esc(cat.kicker)}</small>${esc(cat.title)}</h2>
+        <p>${esc(cat.blurb)}</p>
+      </div>
+      <div class="menu-list">
+        ${cat.items.map((it, i) => {
+          const msg = `Hello Primp & Coddle! I'd like to book: ${it.name} (${cat.title}).`;
+          const tags = [];
+          if (it.signature) tags.push('<span class="pill gold">Signature</span>');
+          if (it.time) tags.push(`<span class="pill">${esc(it.time)}</span>`);
+          (it.tags||[]).forEach(t => tags.push(`<span class="pill">${esc(t)}</span>`));
+          return `
+          <article class="item has-book reveal ${i%2?'d1':''}" data-search="${esc((it.name+' '+cat.title+' '+(it.desc||'')+' '+(it.list||[]).join(' ')).toLowerCase())}">
+            <div class="item-top">
+              <h3 class="item-name">${esc(it.name)}</h3>
+              <span class="item-dots"></span>
+              <span class="item-price gold-text">${fmtPrice(it.price)}</span>
+            </div>
+            ${tags.length ? `<div class="item-meta">${tags.join('')}</div>` : ''}
+            ${it.desc ? `<p class="item-desc">${esc(it.desc)}</p>` : ''}
+            ${it.list ? `<ul class="item-list">${it.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>` : ''}
+            <a class="btn btn-neon btn-sm item-book" href="${waLink(msg)}" target="_blank" rel="noopener">Book</a>
+          </article>`;
+        }).join('')}
+      </div>
+      ${cat.note ? `<div class="note reveal">✦ ${esc(cat.note)}</div>` : ''}
+    </div>`).join('');
+  observeReveal(menu);
+
+  // Chip filtering
+  let activeCat = 'all';
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
+    activeCat = b.dataset.id;
+    apply();
+    window.scrollTo({ top: menu.offsetTop - 180, behavior: 'smooth' });
+  });
+
+  // Search
+  const q = document.getElementById('q');
+  q.addEventListener('input', apply);
+
+  function apply(){
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    menu.querySelectorAll('.menu-cat').forEach(cat => {
+      const catOk = activeCat === 'all' || cat.dataset.cat === activeCat;
+      let any = 0;
+      cat.querySelectorAll('.item').forEach(it => {
+        const ok = catOk && (!term || it.dataset.search.includes(term));
+        it.style.display = ok ? '' : 'none';
+        if (ok) { any++; it.classList.add('in'); }
+      });
+      cat.style.display = any ? '' : 'none';
+      if (any) cat.querySelectorAll('.reveal').forEach(r => r.classList.add('in'));
+      shown += any;
+    });
+    document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  }
+
+  // Deep link (#facials etc.)
+  if (location.hash) {
+    const t = document.querySelector(location.hash);
+    if (t) setTimeout(() => t.scrollIntoView({ behavior: 'smooth' }), 500);
+  }
+
+  document.querySelectorAll('.js-wa').forEach(a => a.href = waLink("Hello Primp & Coddle! I'd love a treatment recommendation."));
+})();
+</script>
+</body>
+</html>
