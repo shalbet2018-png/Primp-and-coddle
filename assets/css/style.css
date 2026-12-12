@@ -237,6 +237,13 @@ section{position:relative;padding:clamp(5rem,10vw,8rem) 0}
   filter:drop-shadow(0 0 28px rgba(183,124,255,.35)) saturate(1.05);
   animation:floaty 9s ease-in-out infinite}
 .split-wide-l{grid-template-columns:1.25fr .85fr}
+.blend-photo.blend-tall{width:auto;max-width:100%;max-height:min(640px,78vh);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 82%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 91%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 11%,#000 82%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 91%,transparent);
+  mask-composite:intersect;
+  filter:drop-shadow(0 0 28px rgba(183,124,255,.3)) saturate(.98) brightness(.96)}
+.blend-tag{position:absolute;top:3%;left:50%;transform:translateX(-50%);font-family:var(--display);font-size:.78rem;letter-spacing:.4em;text-transform:uppercase;white-space:nowrap}
 @media (max-width:900px){.split-wide,.split-wide-l{grid-template-columns:1fr}.blend-photo{width:100%}}
 
 /* ---------- Split / feature ---------- */
