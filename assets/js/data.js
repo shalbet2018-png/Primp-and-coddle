@@ -8,7 +8,8 @@ window.PC = {
   whatsapp: '254723065510',
   address: "Ground Floor, Aly's Centre, Westlands",
   addressLine2: 'Junction of Muthithi & Mpaka Road, Nairobi',
-  tagline: 'Advanced Care. Radiant Results.'
+  tagline: 'Advanced Care. Radiant Results.',
+  instagram: 'https://www.instagram.com/primpandcoddle/'
 };
 
 window.PC_MENU = [

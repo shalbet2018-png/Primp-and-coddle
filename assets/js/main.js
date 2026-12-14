@@ -90,6 +90,7 @@
             <li><a href="tel:+254723065510">+254 723 065 510</a></li>
             <li><a href="${window.waLink()}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
             <li><a href="mailto:${PC.email}">${PC.email}</a></li>
+            <li><a href="${PC.instagram}" target="_blank" rel="noopener">Instagram @primpandcoddle</a></li>
             <li>${PC.hours}<br>${PC.hoursNote}</li>
           </ul>
         </div>
@@ -97,6 +98,7 @@
       <div class="legal">
         <span>© ${new Date().getFullYear()} Primp &amp; Coddle Beauty Bar. All rights reserved.</span>
         <span>Westlands · Nairobi</span>
+        <span class="built-by">Built by <a href="https://www.instagram.com/covntcash/" target="_blank" rel="noopener">covntcash</a></span>
       </div>
     </div>`;
   document.body.appendChild(footer);
