@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Primp &amp; Coddle Beauty Bar</title>
+<link rel="icon" href="/assets/logo.jpg">
+<script>
+  // Any wrong or mistyped address goes to the right page instead of an error
+  (function () {
+    var p = location.pathname.toLowerCase().replace(/\/+$/, '').replace(/\.html?$/, '');
+    var map = {
+      '/menu': '/services.html', '/prices': '/services.html', '/price': '/services.html', '/services': '/services.html',
+      '/treatments': '/services.html', '/book': '/contact.html', '/booking': '/contact.html', '/contact-us': '/contact.html',
+      '/visit': '/contact.html', '/about-us': '/about.html', '/story': '/about.html', '/our-story': '/about.html',
+      '/experience': '/experience.html', '/rituals': '/experience.html', '/bloom': '/bloom.html',
+      '/home': '/', '/index': '/'
+    };
+    var known = ['/about', '/contact', '/services', '/experience', '/bloom'];
+    var dest = map[p] || (known.indexOf(p) > -1 ? p + '.html' : '/');
+    location.replace(dest + location.hash);
+  })();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#160829;color:#f3d98b;font:16px Georgia,serif;text-align:center}a{color:#f3d98b}</style>
+</head>
+<body>
+<p>Taking you to Primp &amp; Coddle…<br><a href="/">Open the home page</a></p>
+</body>
+</html>
