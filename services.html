@@ -20,18 +20,14 @@
       <span class="eyebrow reveal">Service Menu</span>
       <h1 class="reveal d1">The <em class="gold-text">Menu</em></h1>
       <p class="lead reveal d2" style="margin:0 auto">Every treatment and every price in one place. Tap <span class="neon-gold">Book</span> on any service to reserve it on WhatsApp.</p>
-    </div>
-  </section>
-
-  <div class="menu-tools">
-    <div class="container tools-row">
-      <div class="chips" id="chips"></div>
-      <label class="search">
+      <label class="search search-hero reveal d3">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="q" type="search" placeholder="Search treatments…" aria-label="Search treatments">
       </label>
     </div>
-  </div>
+  </section>
+
+  <div class="belt reveal" id="chips" aria-label="Treatment categories"></div>
 
   <div class="container" id="menu"></div>
   <p class="empty container" id="empty">No treatments match your search. Try “facial”, “lash” or “massage”.</p>
@@ -61,8 +57,10 @@
   const chips = document.getElementById('chips');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  chips.innerHTML = '<button class="chip active" data-id="all">All</button>' +
-    PC_MENU.map(c => `<button class="chip" data-id="${c.id}">${esc(c.title)}</button>`).join('');
+  const chipSet = (dup) => `<div class="belt-set"${dup ? ' aria-hidden="true"' : ''}>` +
+    `<button class="chip active" data-id="all"${dup ? ' tabindex="-1"' : ''}>All</button>` +
+    PC_MENU.map(c => `<button class="chip" data-id="${c.id}"${dup ? ' tabindex="-1"' : ''}>${esc(c.title)}</button>`).join('') + '</div>';
+  chips.innerHTML = '<div class="belt-track">' + chipSet(false) + chipSet(true) + '</div>';
 
   menu.innerHTML = PC_MENU.map(cat => `
     <div class="menu-cat" id="${cat.id}" data-cat="${cat.id}">
@@ -102,7 +100,7 @@
   let activeCat = 'all';
   chips.addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
-    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b));
+    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.id === b.dataset.id));
     activeCat = b.dataset.id;
     apply();
     window.scrollTo({ top: menu.offsetTop - 180, behavior: 'smooth' });
@@ -138,16 +136,6 @@
 
   document.querySelectorAll('.js-wa').forEach(a => a.href = waLink("Hello Primp & Coddle! I'd love a treatment recommendation."));
 
-  // Phones: slide the filter/search bar away while reading (scrolling down), back when scrolling up
-  const tools = document.querySelector('.menu-tools');
-  let lastY = window.scrollY;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY, dy = y - lastY;
-    if (Math.abs(dy) < 6) return;
-    const pinned = tools.getBoundingClientRect().top <= parseFloat(getComputedStyle(tools).top) + 1;
-    tools.classList.toggle('tools-hidden', dy > 0 && pinned && document.activeElement !== q);
-    lastY = y;
-  }, { passive: true });
 })();
 </script>
 </body>
