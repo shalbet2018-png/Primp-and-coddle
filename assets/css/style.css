@@ -430,3 +430,16 @@ footer .tagline{font-family:var(--serif);font-style:italic;font-size:1.25rem;col
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* Category photo strips (menu page) */
+.cat-gallery{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem .1rem 1rem;margin-bottom:1.6rem;
+  scrollbar-width:thin;scrollbar-color:var(--gold-300) transparent}
+.cat-gallery::-webkit-scrollbar{height:6px}
+.cat-gallery::-webkit-scrollbar-thumb{background:rgba(243,217,139,.45);border-radius:6px}
+.cat-gallery figure{flex:0 0 clamp(150px,22vw,210px);margin:0;position:relative;border-radius:18px;overflow:hidden;scroll-snap-align:start;
+  border:1px solid rgba(243,217,139,.35);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 18px rgba(176,108,255,.18)}
+.cat-gallery img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:transform 1s var(--ease)}
+.cat-gallery figure:hover img{transform:scale(1.06)}
+.cat-gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .7rem;font-size:.7rem;letter-spacing:.18em;
+  text-transform:uppercase;color:#fff;background:linear-gradient(180deg,transparent,rgba(22,8,41,.92))}
+.cat-gallery[data-count="1"] figure{flex-basis:clamp(220px,32vw,300px)}

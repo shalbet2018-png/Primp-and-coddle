@@ -173,3 +173,53 @@ window.fmtPrice = function (p) {
   const f = (n) => 'Ksh ' + n.toLocaleString('en-KE');
   return Array.isArray(p) ? f(p[0]) + ' – ' + p[1].toLocaleString('en-KE') : f(p);
 };
+
+/* Service photos per menu category (from the Primp & Coddle service photo guide).
+   [file in assets/img/services/, label] */
+window.PC_PHOTOS = {
+  'facials': [
+    ['01-facials-classic-facial', 'Classic Facial'], ['01-facials-microneedling', 'Microneedling'],
+    ['01-facials-nanoneedling', 'Nanoneedling'], ['01-facials-hydra-clear-facial-hydrafacial', 'Hydra-Clear Facial'],
+    ['01-facials-primp-deluxe-facial', 'Primp Deluxe Facial'], ['01-facials-glow-fusion-facial', 'Glow Fusion Facial'],
+    ['01-facials-add-on-led-therapy', 'LED Therapy']
+  ],
+  'massage': [
+    ['02-massage-the-classic-primp-massage', 'Classic Primp Massage'], ['02-massage-deep-tissue-massage', 'Deep Tissue'],
+    ['02-massage-aromatherapy-massage', 'Aromatherapy'], ['02-massage-pre-natal-massage', 'Pre-Natal'],
+    ['02-massage-head-neck-shoulder-back-massage', 'Head, Neck & Shoulder']
+  ],
+  'body': [
+    ['03-body-scrubs-hammam-coffee-scrub', 'Coffee Scrub'], ['03-body-scrubs-hammam-steam-only', 'Steam'],
+    ['03-body-scrubs-hammam-moroccan-bath', 'Moroccan Bath']
+  ],
+  'nails': [
+    ['04-nails-normal-manicure', 'Normal Manicure'], ['04-nails-primp-manicure-gel', 'Primp Manicure'],
+    ['04-nails-normal-pedicure', 'Normal Pedicure'], ['04-nails-primp-pedicure-gel', 'Primp Pedicure'],
+    ['04-nails-paraffin-wax-manicure', 'Paraffin Manicure'], ['04-nails-paraffin-wax-pedicure', 'Paraffin Pedicure']
+  ],
+  'nail-extras': [
+    ['05-additional-nail-services-acrylics', 'Acrylics'], ['05-additional-nail-services-acrylic-gel-overlays', 'Overlays'],
+    ['05-additional-nail-services-acrylic-gel-infills', 'Infills'], ['05-additional-nail-services-stick-ons-tips', 'Tips'],
+    ['05-additional-nail-services-nail-art', 'Nail Art']
+  ],
+  'waxing': [
+    ['06-waxing-legs', 'Legs'], ['06-waxing-bikini', 'Bikini'], ['06-waxing-brazilian', 'Brazilian'],
+    ['06-waxing-underarm', 'Underarm'], ['06-waxing-lip-chin', 'Lip / Chin'], ['06-waxing-stomach', 'Stomach'],
+    ['06-waxing-back', 'Back']
+  ],
+  'vajacial': [['07-vajacial-vajacial', 'Vajacial']],
+  'laser-hair': [
+    ['08-laser-hair-removal-underarm', 'Underarm'], ['08-laser-hair-removal-legs', 'Legs'],
+    ['08-laser-hair-removal-lip-chin', 'Lip / Chin'], ['08-laser-hair-removal-back', 'Back']
+  ],
+  'laser-tattoo': [['09-laser-tattoo-removal-laser-tattoo-removal-pico-laser', 'Pico Laser Tattoo Removal']],
+  'cosmetic': [
+    ['10-cosmetic-treatments-ombr-brows-pmu', 'Ombré Brows'],
+    ['10-cosmetic-treatments-corrections-brows-from-another-artist', 'Brow Corrections'],
+    ['10-cosmetic-treatments-scalp-micropigmentation-smp', 'Scalp Micropigmentation']
+  ],
+  'lashes': [
+    ['11-lashes-classic-set', 'Classic Set'], ['11-lashes-hybrid-set', 'Hybrid Set'], ['11-lashes-volume-set', 'Volume Set'],
+    ['11-lashes-mega-volume-wispy-set', 'Mega-Volume Set'], ['11-lashes-lash-removal', 'Lash Removal']
+  ]
+};

@@ -70,6 +70,9 @@
         <h2><small>${esc(cat.kicker)}</small>${esc(cat.title)}</h2>
         <p>${esc(cat.blurb)}</p>
       </div>
+      ${(PC_PHOTOS[cat.id]||[]).length ? `<div class="cat-gallery reveal" data-count="${PC_PHOTOS[cat.id].length}">${PC_PHOTOS[cat.id].map(([f,l]) => `
+        <figure><img src="assets/img/services/${f}.webp" alt="${esc(l)} at Primp &amp; Coddle" loading="lazy" width="640" height="640"><figcaption>${esc(l)}</figcaption></figure>`).join('')}
+      </div>` : ''}
       <div class="menu-list">
         ${cat.items.map((it, i) => {
           const msg = `Hello Primp & Coddle! I'd like to book: ${it.name} (${cat.title}).`;
