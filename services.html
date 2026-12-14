@@ -137,6 +137,17 @@
   }
 
   document.querySelectorAll('.js-wa').forEach(a => a.href = waLink("Hello Primp & Coddle! I'd love a treatment recommendation."));
+
+  // Phones: slide the filter/search bar away while reading (scrolling down), back when scrolling up
+  const tools = document.querySelector('.menu-tools');
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY, dy = y - lastY;
+    if (Math.abs(dy) < 6) return;
+    const pinned = tools.getBoundingClientRect().top <= parseFloat(getComputedStyle(tools).top) + 1;
+    tools.classList.toggle('tools-hidden', dy > 0 && pinned && document.activeElement !== q);
+    lastY = y;
+  }, { passive: true });
 })();
 </script>
 </body>

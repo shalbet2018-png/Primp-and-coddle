@@ -474,3 +474,37 @@ body[data-page="bloom"]{overflow:hidden}
 .bloom-restart svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bloom-restart:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(183,124,255,.6)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- See-through controls: nothing on the page is hidden behind them ---------- */
+/* Call / WhatsApp: icon-only, translucent buttons on every screen */
+.ftag{height:auto;padding:0;gap:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ftag .lbl{display:none}
+.ftag .ic{width:50px;height:50px;opacity:.62;transition:opacity .3s,transform .35s var(--ease),box-shadow .35s}
+.ftag-call .ic{background:rgba(230,194,98,.32);border:1px solid rgba(243,217,139,.7);box-shadow:0 0 14px rgba(230,194,98,.35)}
+.ftag-call .ic svg{stroke:var(--gold-100)}
+.ftag-wa .ic{background:rgba(37,211,102,.3);border:1px solid rgba(37,211,102,.8);box-shadow:0 0 14px rgba(37,211,102,.4)}
+.ftag-wa::before{left:0;top:0;width:50px;height:50px;opacity:.5}
+.ftag:hover,.ftag:focus-visible{transform:none}
+.ftag:hover .ic,.ftag:focus-visible .ic{opacity:1;transform:scale(1.06)}
+.ftag-call:hover .ic{background:var(--gold-grad)}.ftag-call:hover .ic svg{stroke:var(--plum-900)}
+.ftag-wa:hover .ic{background:#25d366}
+
+/* Header "Book Now": translucent gold outline until hovered */
+.nav-cta .btn-gold{background:rgba(230,194,98,.14);color:var(--gold-100);border:1px solid rgba(243,217,139,.6);box-shadow:none}
+.nav-cta .btn-gold:hover{background:var(--gold-grad);color:var(--plum-900)}
+
+/* Phones: lighter still, and the sticky menu tools let the page show through */
+@media (max-width:760px){
+  .float-tags{right:.9rem;bottom:.9rem;gap:.6rem}
+  .ftag .ic{width:44px;height:44px;opacity:.5}
+  .ftag .ic svg{width:20px;height:20px}
+  .ftag-wa::before{width:44px;height:44px}
+  .hero .btn-gold{background:rgba(230,194,98,.16);color:var(--gold-100);border:1px solid rgba(243,217,139,.65);box-shadow:none}
+  .hero .btn-ghost{background:rgba(255,255,255,.02);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .menu-tools{background:rgba(16,6,30,.22);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(255,255,255,.06)}
+  .menu-tools .chip{background:rgba(16,6,30,.28)}
+  .menu-tools .chip.active{background:rgba(230,194,98,.3);color:var(--gold-100);border-color:rgba(243,217,139,.7);box-shadow:none}
+  .menu-tools .search{background:rgba(16,6,30,.28)}
+}
+.menu-tools{transition:transform .45s var(--ease),opacity .35s}
+@media (max-width:760px){.menu-tools.tools-hidden{transform:translateY(calc(-100% - 70px));opacity:0;pointer-events:none}}
