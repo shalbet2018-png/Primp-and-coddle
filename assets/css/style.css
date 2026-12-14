@@ -450,3 +450,27 @@ footer .tagline{font-family:var(--serif);font-style:italic;font-size:1.25rem;col
 .ig-cta p{margin:0;color:var(--muted);font-size:.92rem}
 .legal .built-by a{color:var(--gold-300);text-decoration:none;border-bottom:1px solid rgba(243,217,139,.35)}
 .legal .built-by a:hover{color:#fff;border-bottom-color:var(--violet-neon);text-shadow:0 0 12px rgba(183,124,255,.7)}
+
+/* Footer: keep the bottom line clear of the floating Call / WhatsApp buttons */
+footer .legal{padding-right:15rem}
+@media (max-width:760px){footer{padding-bottom:10.5rem}footer .legal{padding-right:0}}
+
+/* Home: link to the Bloom page */
+.bloom-link{text-decoration:none;cursor:pointer;transition:transform .4s var(--ease),box-shadow .4s}
+.bloom-link:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(183,124,255,.55)}
+.bloom-dot{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#ffd6f2,#b77cff);box-shadow:0 0 12px #ffb8ec;animation:pulse 2.4s ease-out infinite}
+html:not(.has-3d) .bloom-link{display:flex}
+
+/* Bloom page: nothing but the flower */
+body[data-page="bloom"] footer{display:none}
+body[data-page="bloom"]{overflow:hidden}
+.bloom-stage{position:fixed;left:0;right:0;bottom:2.2rem;z-index:5;display:flex;flex-direction:column;align-items:center;gap:.4rem;pointer-events:none}
+.bloom-stage .bloom-hint{pointer-events:auto;margin:0}
+@media (max-width:560px){.bloom-stage{bottom:9.5rem}}
+.bloom-stage{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:.7rem}
+.bloom-restart{pointer-events:auto;display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:999px;cursor:pointer;
+  font:600 .66rem/1 var(--sans,Montserrat,sans-serif);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-100);
+  background:rgba(22,8,41,.55);border:1px solid rgba(230,194,98,.35);backdrop-filter:blur(10px);transition:box-shadow .3s,transform .3s}
+.bloom-restart svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bloom-restart:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(183,124,255,.6)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

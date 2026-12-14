@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom | Primp &amp; Coddle Beauty Bar</title>
+<meta name="description" content="Nurture the Primp & Coddle lotus and watch it bloom.">
+<meta name="theme-color" content="#160829">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="bloom">
+<canvas id="bg3d" aria-hidden="true"></canvas>
+
+<main>
+  <h1 class="sr-only">Bloom</h1>
+  <div class="bloom-stage">
+    <div class="bloom-hint" aria-live="polite"><span class="bloom-meter"><i></i></span><span class="bloom-text">Nurture the bloom</span></div>
+    <button class="bloom-restart" type="button" aria-label="Restart the bloom">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Restart
+    </button>
+  </div>
+</main>
+
+<script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/bloom3d.js"></script>
+</body>
+</html>

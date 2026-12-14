@@ -18,7 +18,8 @@
     ['services.html', 'Menu & Prices', 'services'],
     ['experience.html', 'The Experience', 'experience'],
     ['about.html', 'Our Story', 'about'],
-    ['contact.html', 'Book & Visit', 'contact']
+    ['contact.html', 'Book & Visit', 'contact'],
+    ['bloom.html', 'Bloom', 'bloom']
   ];
 
   // ---------- Loader ----------
