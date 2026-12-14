@@ -89,7 +89,7 @@ window.PC_MENU = [
     id: 'vajacial', title: 'Vajacial', kicker: 'Intimate Care',
     blurb: 'A luxury intimate facial for fresh, smooth, confident skin.',
     items: [
-      { name: 'Vajacial', price: 4500, signature: true,
+      { name: 'Vajacial', price: 2000, signature: true,
         desc: 'A luxury treatment for the pubic area, bikini line and outer labia. It treats hyperpigmentation and ingrown hairs and removes dead skin cells, leaving you fresh and confident.' }
     ]
   },
@@ -114,7 +114,7 @@ window.PC_MENU = [
       { name: 'Hydra-Clear Facial', price: 8000,
         list: ['Deeper skin treatment', 'Kills acne-causing bacteria', 'Soothes inflammation'],
         desc: 'For acne-prone or textured skin, enlarged pores, whiteheads and blackheads.' },
-      { name: 'Primp Deluxe Facial', price: 9505, signature: true,
+      { name: 'Primp Deluxe Facial', price: 9500, signature: true,
         desc: 'All our advanced facial treatments in one: skin analysis, custom booster serum infusion, LED therapy and a relaxing foot massage. For every skin concern, as a luxe facial experience.' },
       { name: 'Add-on: Skin Analysis', price: 1000 },
       { name: 'Add-on: LED Therapy', price: 1000 }
@@ -132,10 +132,10 @@ window.PC_MENU = [
   },
   {
     id: 'laser-tattoo', title: 'Laser Tattoo Removal', kicker: 'Clear Skin',
-    blurb: 'Advanced laser technology that safely breaks down tattoo ink for clearer skin.',
+    blurb: 'Advanced pico laser technology that safely breaks down tattoo ink for clearer skin.',
     items: [
       { name: 'Laser Tattoo Removal', price: null, tags: ['Price on consultation'],
-        desc: 'Advanced laser technology that safely breaks down tattoo ink for clearer skin.' }
+        desc: 'Advanced pico laser technology that safely breaks down tattoo ink for clearer skin.' }
     ]
   },
   {
@@ -143,9 +143,9 @@ window.PC_MENU = [
     blurb: 'Precision artistry for fuller brows and a natural-looking hairline.',
     items: [
       { name: 'Scalp Micropigmentation (SMP)', price: null, tags: ['Price on consultation'],
-        desc: 'A non-surgical solution for hair loss. Creates the look of a closely shaved head or adds density to thinning areas.' },
+        desc: 'A non-surgical hair loss solution that uses pigment to replicate the look of natural hair follicles, mimicking a closely shaven scalp. It is also used to add density to thinning areas on the scalp, and for scar camouflage.' },
       { name: 'Ombré Brows (PMU)', price: null, tags: ['Price on consultation'],
-        desc: 'Softly shaded brows for a fuller, polished look.' },
+        desc: 'Softly shaded, pigmented brows for a fuller and more polished look.' },
       { name: 'Touch-up: within 6 months', price: 5000, desc: 'A one-off colour boost, needed after 4 weeks.' },
       { name: 'Touch-up: within 1 year', price: 7000 },
       { name: 'Touch-up: after 1 year', price: 10000 },
