@@ -155,7 +155,7 @@ section{position:relative;padding:clamp(5rem,10vw,8rem) 0}
 .btn-sm{padding:.7rem 1.2rem;font-size:.68rem}
 
 /* ---------- Hero ---------- */
-.hero{min-height:100vh;display:grid;place-items:center;padding:8rem 0 5rem;text-align:center}
+.hero{min-height:100vh;display:grid;place-items:center;padding:7.5rem 0 6.5rem;text-align:center}
 .hero-inner{position:relative;z-index:2}
 .hero-inner::before{content:"";position:absolute;inset:-12% -8%;z-index:-1;background:radial-gradient(closest-side,rgba(13,5,24,.62),rgba(13,5,24,.25) 60%,transparent);pointer-events:none}
 .hero .crest{width:min(420px,78vw);margin:0 auto 1.8rem;border-radius:18px;
@@ -176,14 +176,25 @@ section{position:relative;padding:clamp(5rem,10vw,8rem) 0}
 .page-hero h1 em{font-style:italic}
 
 /* ---------- Bloom hint ---------- */
-.bloom-hint{--b:.2;position:absolute;bottom:6.6rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;
+.bloom-hint{--b:.2;position:relative;margin:2.2rem auto 0;width:max-content;max-width:92vw;display:flex;align-items:center;gap:.8rem;
   padding:.55rem 1rem .55rem .7rem;border-radius:999px;background:rgba(22,8,41,.55);border:1px solid rgba(230,194,98,.25);backdrop-filter:blur(10px);
   font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-100);white-space:nowrap;
   box-shadow:0 0 calc(10px + var(--b) * 26px) rgba(183,124,255,calc(.15 + var(--b) * .45))}
 .bloom-meter{width:70px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
 .bloom-meter i{display:block;height:100%;width:calc(var(--b) * 100%);background:linear-gradient(90deg,var(--violet-neon),#ffb8ec,var(--gold-300));box-shadow:0 0 10px #ffb8ec}
-@media (max-width:560px){.bloom-hint{font-size:.56rem;letter-spacing:.14em;bottom:6rem}.bloom-meter{width:44px}}
+@media (max-width:560px){.bloom-hint{font-size:.56rem;letter-spacing:.14em;margin-top:1.6rem}.bloom-meter{width:44px}}
 html:not(.has-3d) .bloom-hint{display:none}
+@media (max-height:760px){.scroll-cue{display:none}}
+/* Phones: keep hero content clear of the floating Call / WhatsApp buttons */
+@media (max-width:560px){
+  .hero{padding:6.2rem 0 9.5rem;place-items:start center;min-height:auto}
+  .hero .tag{letter-spacing:.32em;font-size:.68rem}
+  .hero h1{margin:.8rem 0}
+  .hero p{font-size:.95rem;margin-bottom:1.6rem}
+  .hero .hero-actions{flex-wrap:nowrap;gap:.6rem}
+  .hero .hero-actions .btn{padding:.85rem 1rem;font-size:.6rem;letter-spacing:.14em;flex:1 1 0;min-width:0}
+  .bloom-hint{max-width:calc(100vw - 2.4rem);white-space:normal}
+}
 
 /* ---------- Marquee ---------- */
 .marquee{border-block:1px solid var(--line);background:rgba(16,6,30,.5);backdrop-filter:blur(10px);overflow:hidden;padding:1.1rem 0}
