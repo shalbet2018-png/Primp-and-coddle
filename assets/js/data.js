@@ -6,6 +6,9 @@ window.PC = {
   hoursNote: 'Closed Sundays · Walk-ins welcome',
   phoneIntl: '+254723065510',
   whatsapp: '254723065510',
+  // Floating Call / WhatsApp buttons use a separate line
+  floatPhoneIntl: '+254712065510',
+  floatWhatsapp: '254712065510',
   address: "Ground Floor, Aly's Centre, Westlands",
   addressLine2: 'Junction of Muthithi & Mpaka Road, Nairobi',
   tagline: 'Advanced Care. Radiant Results.',

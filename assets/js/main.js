@@ -9,8 +9,8 @@
   };
   window.PC_ICON = ICON;
 
-  window.waLink = function (msg) {
-    return 'https://wa.me/' + PC.whatsapp + '?text=' + encodeURIComponent(msg || "Hello Primp & Coddle! I'd like to book an appointment.");
+  window.waLink = function (msg, number) {
+    return 'https://wa.me/' + (number || PC.whatsapp) + '?text=' + encodeURIComponent(msg || "Hello Primp & Coddle! I'd like to book an appointment.");
   };
 
   const links = [
@@ -108,10 +108,10 @@
   const tags = document.createElement('div');
   tags.className = 'float-tags';
   tags.innerHTML = `
-    <a class="ftag ftag-call" href="tel:${PC.phoneIntl}" aria-label="Call Primp & Coddle">
+    <a class="ftag ftag-call" href="tel:${PC.floatPhoneIntl}" aria-label="Call Primp & Coddle">
       <span class="ic">${ICON.call}</span><span class="lbl">Call Us</span>
     </a>
-    <a class="ftag ftag-wa" href="${window.waLink()}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <a class="ftag ftag-wa" href="${window.waLink(null, PC.floatWhatsapp)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
       <span class="ic">${ICON.wa}</span><span class="lbl">WhatsApp</span>
     </a>`;
   document.body.appendChild(tags);

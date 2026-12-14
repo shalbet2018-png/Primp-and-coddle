@@ -523,3 +523,19 @@ body[data-page="services"] .page-hero{min-height:auto;padding-bottom:2rem}
 @keyframes belt{to{transform:translateX(-50%)}}
 @media (max-width:760px){.belt-track{animation-duration:32s}.search-hero{margin-top:1.8rem}}
 @media (prefers-reduced-motion:reduce){.belt{overflow-x:auto}.belt-track{animation:none}.belt-set[aria-hidden]{display:none}}
+
+/* ---------- Visible glow on Call, WhatsApp and Book Now (still see-through) ---------- */
+.ftag .ic{opacity:.85}
+.ftag-call .ic{box-shadow:0 0 10px rgba(243,217,139,.75),0 0 26px rgba(230,194,98,.55),inset 0 0 10px rgba(243,217,139,.35);animation:glowGold 2.6s ease-in-out infinite}
+.ftag-wa .ic{box-shadow:0 0 10px rgba(37,211,102,.8),0 0 26px rgba(37,211,102,.55),inset 0 0 10px rgba(37,211,102,.35);animation:glowGreen 2.6s ease-in-out infinite .4s}
+.nav-cta .btn-gold{box-shadow:0 0 10px rgba(243,217,139,.55),0 0 24px rgba(230,194,98,.35),inset 0 0 10px rgba(243,217,139,.2);text-shadow:0 0 10px rgba(243,217,139,.6);animation:glowGold 2.6s ease-in-out infinite}
+@keyframes glowGold{
+  0%,100%{box-shadow:0 0 12px rgba(243,217,139,.85),0 0 30px rgba(230,194,98,.6),inset 0 0 10px rgba(243,217,139,.35)}
+  50%{box-shadow:0 0 20px rgba(255,232,170,1),0 0 52px rgba(230,194,98,.85),inset 0 0 14px rgba(243,217,139,.55)}
+}
+@keyframes glowGreen{
+  0%,100%{box-shadow:0 0 12px rgba(37,211,102,.9),0 0 30px rgba(37,211,102,.6),inset 0 0 10px rgba(37,211,102,.35)}
+  50%{box-shadow:0 0 20px rgba(90,245,150,1),0 0 52px rgba(37,211,102,.85),inset 0 0 14px rgba(37,211,102,.55)}
+}
+@media (max-width:760px){.ftag .ic{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.ftag .ic,.nav-cta .btn-gold{animation:none}}
