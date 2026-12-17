@@ -284,17 +284,21 @@ window.addEventListener('pointermove', (e) => {
   lastPX = e.clientX; lastPY = e.clientY;
 }, { passive: true });
 
-// Drag on empty space to turn the lotus (mouse/pen); touch keeps normal scrolling
-let dragging = false, velY = 0, velX = 0, dragX = 0, dragY = 0;
-const blocked = 'a,button,input,select,textarea,label,form,.card,.item,.chip,.ftag,.btn,.photo,.blend-photo,p,h1,h2,h3,h4,li,span,img,iframe,.nav-links,.menu-tools';
+// Drag on empty space to turn the lotus. The Bloom page never scrolls, so touch
+// swipes spin and nurture the flower too (the CSS sets touch-action:none there).
+let dragging = false, velY = 0, velX = 0, dragX = 0, dragY = 0, dragTouch = false;
+const blocked = 'a,button,input,select,textarea,label,form,.card,.item,.chip,.ftag,.btn,.photo,.blend-photo,p,h1,h2,h3,h4,li,span,img,iframe,.nav-links,.menu-tools,.topbar';
 window.addEventListener('pointerdown', (e) => {
-  if (e.pointerType === 'touch' || e.button !== 0 || (e.target.closest && e.target.closest(blocked))) return;
-  dragging = true; dragX = e.clientX; dragY = e.clientY;
+  if (e.button !== 0 || (e.target.closest && e.target.closest(blocked))) return;
+  dragging = true; dragX = e.clientX; dragY = e.clientY; dragTouch = e.pointerType !== 'mouse';
   document.body.style.cursor = 'grabbing'; document.body.style.userSelect = 'none';
 });
 window.addEventListener('pointermove', (e) => {
   if (!dragging) return;
-  velY += (e.clientX - dragX) * 0.0022; velX += (e.clientY - dragY) * 0.0012;
+  const dx = e.clientX - dragX, dy = e.clientY - dragY;
+  velY += dx * 0.0022; velX += dy * 0.0012;
+  // Phones have no hover movement to nurture with, so finger swipes count for more
+  if (dragTouch) nurture(Math.hypot(dx, dy) * 0.00025);
   dragX = e.clientX; dragY = e.clientY;
 });
 const endDrag = () => { if (!dragging) return; dragging = false; document.body.style.cursor = ''; document.body.style.userSelect = ''; };
@@ -308,7 +312,10 @@ window.addEventListener('scroll', () => {
   lastScroll = scrollY;
 }, { passive: true });
 window.addEventListener('touchmove', () => nurture(0.0012), { passive: true });
-window.addEventListener('pointerdown', (e) => { if (!(e.target.closest && e.target.closest('.bloom-restart'))) nurture(0.03); });
+window.addEventListener('pointerdown', (e) => {
+  if (e.target.closest && e.target.closest('.bloom-restart,.topbar')) return;
+  nurture(e.pointerType === 'mouse' ? 0.03 : 0.08);      // a tap on a phone counts for more than a click
+});
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;

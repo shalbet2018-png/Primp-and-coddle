@@ -464,6 +464,8 @@ html:not(.has-3d) .bloom-link{display:flex}
 /* Bloom page: nothing but the flower */
 body[data-page="bloom"] footer{display:none}
 body[data-page="bloom"]{overflow:hidden}
+/* Let finger swipes reach the lotus instead of being taken by the browser for scroll/zoom */
+html:has(body[data-page="bloom"]),body[data-page="bloom"]{touch-action:none;overscroll-behavior:none}
 .bloom-stage{position:fixed;left:0;right:0;bottom:2.2rem;z-index:5;display:flex;flex-direction:column;align-items:center;gap:.4rem;pointer-events:none}
 .bloom-stage .bloom-hint{pointer-events:auto;margin:0}
 @media (max-width:560px){.bloom-stage{bottom:9.5rem}}

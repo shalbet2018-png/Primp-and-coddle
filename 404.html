@@ -15,9 +15,10 @@
       '/treatments': '/services.html', '/book': '/contact.html', '/booking': '/contact.html', '/contact-us': '/contact.html',
       '/visit': '/contact.html', '/about-us': '/about.html', '/story': '/about.html', '/our-story': '/about.html',
       '/experience': '/experience.html', '/rituals': '/experience.html', '/bloom': '/bloom.html',
+      '/review': '/reviews.html', '/testimonials': '/reviews.html', '/feedback': '/reviews.html',
       '/home': '/', '/index': '/'
     };
-    var known = ['/about', '/contact', '/services', '/experience', '/bloom'];
+    var known = ['/about', '/contact', '/services', '/experience', '/bloom', '/reviews'];
     var dest = map[p] || (known.indexOf(p) > -1 ? p + '.html' : '/');
     location.replace(dest + location.hash);
   })();
