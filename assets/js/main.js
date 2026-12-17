@@ -55,9 +55,19 @@
   document.body.prepend(header);
   const burger = header.querySelector('#burger');
   const navLinks = header.querySelector('#navLinks');
-  burger.addEventListener('click', () => {
-    burger.classList.toggle('open'); navLinks.classList.toggle('open');
-  });
+  const setMenu = (open) => {
+    burger.classList.toggle('open', open); navLinks.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  burger.setAttribute('aria-expanded', 'false');
+  burger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  // Turning the phone or widening the window closes the menu instead of leaving it half-open
+  window.addEventListener('orientationchange', () => setMenu(false));
+  window.addEventListener('resize', () => { if (window.innerWidth > 1100) setMenu(false); });
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 30);
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
