@@ -1,5 +1,5 @@
 // Primp & Coddle — Bloom page: a lotus that opens as visitors nurture it
-// A lotus blooming at the centre, hot spa stones orbiting it, drifting petals and gold dust.
+// A lotus blooming at the centre, glowing rings orbiting it, drifting petals and gold dust.
 // The more visitors move, drag or scroll, the more the lotus is "nurtured" and opens up.
 (function () {
 if (!window.THREE) return;
@@ -52,7 +52,6 @@ function glowTexture(inner, outer) {
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
 }
 const glowPink = glowTexture('rgba(255,210,240,1)', 'rgba(190,100,255,.4)');
-const glowHot = glowTexture('rgba(255,214,150,1)', 'rgba(255,120,40,.35)');
 
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -131,44 +130,52 @@ const innerLight = new THREE.PointLight(0xffb8ec, 0.8, 6); innerLight.position.y
 const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowPink, color: 0xb77cff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
 halo.scale.set(7, 7, 1); halo.position.set(0, -0.2, -0.6); spin.add(halo);
 
-// ---------- Hot spa stones orbiting ----------
-function stoneGeometry(seed) {
-  const g = new THREE.SphereGeometry(0.5, 40, 24);
-  const p = g.attributes.position, v = new THREE.Vector3();
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
-    const n = 1 + 0.06 * Math.sin(v.x * 5 + seed) * Math.cos(v.z * 4 + seed * 2) + 0.03 * Math.sin(v.y * 9 + seed);
-    p.setXYZ(i, v.x * n, v.y * n * 0.42, v.z * n * 0.8);
-  }
-  g.computeVertexNormals();
-  return g;
+// ---------- Glowing rings orbiting 360° around the lotus ----------
+// Each ring is a thin line of light with a brighter streak that travels around it.
+// Every ring turns on its own tilted axis, so together they sweep all the way around the flower.
+const RING_COLORS = [0xb77cff, 0xff9ad6, 0xe6c262, 0xd59bff, 0xffc4ec, 0x8a5cff, 0xf3d98b, 0xff7fc8];
+const ringShader = {
+  vertexShader: `varying vec2 vUv; varying float vRim;
+    void main(){ vUv = uv; vec3 n = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0);
+      vRim = 1.0 - abs(dot(n, normalize(-mv.xyz))); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `uniform vec3 uColor; uniform float uTime; uniform float uSpeed; uniform float uPhase; uniform float uGlow; uniform float uB; uniform float uCore;
+    varying vec2 vUv; varying float vRim;
+    void main(){
+      float head = fract(vUv.x - uTime * uSpeed + uPhase);
+      float streak = pow(head, 6.0) * 1.6 + pow(fract(head + 0.5), 10.0) * 0.6;
+      float pulse = 0.75 + 0.25 * sin(uTime * 1.4 + uPhase * 12.0);
+      float body = mix(0.14, 0.32, uB) * pulse;
+      float shape = mix(pow(1.0 - vRim, 2.5), pow(1.0 - vRim, 1.5) * 0.9 + 0.1, uCore);
+      vec3 col = mix(uColor, vec3(1.0, 0.95, 0.98), streak * 0.45 * uCore);
+      gl_FragColor = vec4(col, (body + streak * (0.6 + uB * 0.8)) * uGlow * shape);
+    }`
+};
+const ringCount = mobile ? 12 : 20;
+const rings = [];
+for (let i = 0; i < ringCount; i++) {
+  const radius = 2.8 + (i / ringCount) * 1.7 + Math.random() * 0.15;
+  const color = new THREE.Color(RING_COLORS[i % RING_COLORS.length]);
+  const speed = (0.05 + Math.random() * 0.1) * (Math.random() < 0.5 ? -1 : 1);
+  const phase = Math.random();
+  const mk = (tube, glow, core) => {
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      uniforms: { uColor: { value: color }, uTime: { value: 0 }, uSpeed: { value: speed }, uPhase: { value: phase }, uGlow: { value: glow }, uB: { value: 0 }, uCore: { value: core } },
+      vertexShader: ringShader.vertexShader, fragmentShader: ringShader.fragmentShader
+    });
+    return new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 6, mobile ? 120 : 200), mat);
+  };
+  const holder = new THREE.Group();
+  // Random starting tilt, then a random axis to turn around: a full 360° sweep
+  holder.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+  const ring = new THREE.Group();
+  ring.add(mk(0.006, 1.0, 1.0));            // thin bright line
+  ring.add(mk(0.04, 0.22, 0.0));            // soft glow around it
+  holder.add(ring);
+  spin.add(holder);
+  const axis = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+  rings.push({ holder, ring, axis, turn: (0.12 + Math.random() * 0.28) * (Math.random() < 0.5 ? -1 : 1), mats: ring.children.map((m) => m.material), wobble: Math.random() * 6 });
 }
-const stoneMat = new THREE.MeshPhysicalMaterial({
-  color: new THREE.Color(0x0b0a0d).convertSRGBToLinear(), roughness: 0.4, metalness: 0.0, clearcoat: 0.5, clearcoatRoughness: 0.35, envMapIntensity: 0.3,
-  emissive: new THREE.Color(0xff5a14), emissiveIntensity: 0.04
-});
-const orbits = [
-  { r: 2.5, tiltX: 1.25, tiltZ: 0.15, speed: 0.32, count: 3 },
-  { r: 3.1, tiltX: 1.05, tiltZ: -0.35, speed: -0.22, count: 2 },
-  { r: 3.7, tiltX: 1.45, tiltZ: 0.5, speed: 0.16, count: 3 }
-];
-const stones = [];
-orbits.forEach((o, oi) => {
-  const plane = new THREE.Group();
-  plane.rotation.set(o.tiltX, 0, o.tiltZ);
-  spin.add(plane);
-  for (let i = 0; i < o.count; i++) {
-    const holder = new THREE.Group();
-    const m = new THREE.Mesh(stoneGeometry(oi * 7 + i * 3.1), stoneMat);
-    const s = 0.55 + Math.random() * 0.45;
-    m.scale.setScalar(s);
-    const warmth = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowHot, color: 0xffa060, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
-    warmth.scale.setScalar(1.1 * s); warmth.position.y = -0.18 * s;
-    holder.add(warmth); holder.add(m);
-    plane.add(holder);
-    stones.push({ holder, mesh: m, warmth, o, phase: (i / o.count) * Math.PI * 2 + oi, wobble: Math.random() * 6 });
-  }
-});
 
 // ---------- Drifting petals ----------
 const driftGeo = petalGeometry(0.34, 0.6, 0.9, 0.08);
@@ -347,14 +354,12 @@ function tick() {
   hero.rotation.y = mouse.x * 0.25;
   hero.rotation.x = mouse.y * 0.15;
 
-  // Hot stones orbit, glow warmer as the lotus blooms
-  stones.forEach((s) => {
-    const a = t * s.o.speed * speed * (1 + b * 0.6) + s.phase;
-    s.holder.position.set(Math.cos(a) * s.o.r, Math.sin(t * 0.7 + s.wobble) * 0.12, Math.sin(a) * s.o.r);
-    s.mesh.rotation.y += 0.006 * speed; s.mesh.rotation.z = Math.sin(t * 0.5 + s.wobble) * 0.25;
-    s.warmth.material.opacity = 0.08 + b * 0.22 + Math.sin(t * 1.6 + s.wobble) * 0.04;
+  // Rings sweep 360° around the lotus, faster and brighter as it blooms
+  rings.forEach((r) => {
+    r.ring.rotateOnAxis(r.axis, r.turn * dt * speed * (1 + b * 0.8));
+    r.ring.scale.setScalar(1 + Math.sin(t * 0.6 + r.wobble) * 0.015);
+    r.mats.forEach((m) => { m.uniforms.uTime.value = t * speed; m.uniforms.uB.value = b; });
   });
-  stoneMat.emissiveIntensity = 0.03 + b * 0.12 + Math.sin(t * 1.3) * 0.015;
 
   // Sparkles: more of them the more it is nurtured; a burst when it fully blooms
   const full = b > 0.97;
