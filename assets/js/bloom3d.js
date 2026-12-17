@@ -135,11 +135,11 @@ halo.scale.set(7, 7, 1); halo.position.set(0, -0.2, -0.6); spin.add(halo);
 // Every ring turns on its own tilted axis, so together they sweep all the way around the flower.
 const RING_COLORS = [0xb77cff, 0xff9ad6, 0xe6c262, 0xd59bff, 0xffc4ec, 0x8a5cff, 0xf3d98b, 0xff7fc8];
 const ringShader = {
-  vertexShader: `varying vec2 vUv; varying float vRim;
+  vertexShader: `varying vec2 vUv; varying float vRim; varying vec3 vView;
     void main(){ vUv = uv; vec3 n = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0);
-      vRim = 1.0 - abs(dot(n, normalize(-mv.xyz))); gl_Position = projectionMatrix * mv; }`,
-  fragmentShader: `uniform vec3 uColor; uniform float uTime; uniform float uSpeed; uniform float uPhase; uniform float uGlow; uniform float uB; uniform float uCore;
-    varying vec2 vUv; varying float vRim;
+      vRim = 1.0 - abs(dot(n, normalize(-mv.xyz))); vView = mv.xyz; gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `uniform vec3 uColor; uniform float uTime; uniform float uSpeed; uniform float uPhase; uniform float uGlow; uniform float uB; uniform float uCore; uniform vec3 uCenter; uniform float uReach;
+    varying vec2 vUv; varying float vRim; varying vec3 vView;
     void main(){
       float head = fract(vUv.x - uTime * uSpeed + uPhase);
       float streak = pow(head, 6.0) * 1.6 + pow(fract(head + 0.5), 10.0) * 0.6;
@@ -147,20 +147,36 @@ const ringShader = {
       float body = mix(0.14, 0.32, uB) * pulse;
       float shape = mix(pow(1.0 - vRim, 2.5), pow(1.0 - vRim, 1.5) * 0.9 + 0.1, uCore);
       vec3 col = mix(uColor, vec3(1.0, 0.95, 0.98), streak * 0.45 * uCore);
-      gl_FragColor = vec4(col, (body + streak * (0.6 + uB * 0.8)) * uGlow * shape);
+      // Where the ring passes in front of the flower, soften it so it reads as going around, not through
+      float inFront = step(uCenter.z, vView.z);
+      float overFlower = 1.0 - smoothstep(uReach * 0.55, uReach * 1.05, length(vView.xy - uCenter.xy));
+      float veil = 1.0 - inFront * overFlower * 0.7;
+      gl_FragColor = vec4(col, (body + streak * (0.6 + uB * 0.8)) * uGlow * shape * veil);
     }`
 };
 const ringCount = mobile ? 12 : 20;
 const rings = [];
+// How far the lotus reaches from its centre at a given bloom (outer petal tip, incl. its flare).
+// The rings are sized from this so they always pass AROUND the flower, never through it.
+const OUTER = layers[2];
+function lotusReach(b) {
+  const a = lerp(OUTER.open[0], OUTER.open[1], b) + 0.08;          // + breathing allowance
+  const h = OUTER.h, f = OUTER.flare * OUTER.h;
+  const y = h * Math.cos(a) - f * Math.sin(a), z = OUTER.r + h * Math.sin(a) + f * Math.cos(a);
+  return Math.hypot(y, z) * (1.25 + b * 0.4);                      // × lotus.scale
+}
+const RING_GAP = 0.45;                                              // clear space between petals and the nearest ring
+const FULL_REACH = lotusReach(1) + RING_GAP;
+const ringCenter = new THREE.Vector3();                             // lotus centre in camera space, shared by all rings
 for (let i = 0; i < ringCount; i++) {
-  const radius = 2.8 + (i / ringCount) * 1.7 + Math.random() * 0.15;
+  const radius = FULL_REACH + (i / ringCount) * 1.3 + Math.random() * 0.1;   // sized for the open lotus, scaled down while closed
   const color = new THREE.Color(RING_COLORS[i % RING_COLORS.length]);
   const speed = (0.05 + Math.random() * 0.1) * (Math.random() < 0.5 ? -1 : 1);
   const phase = Math.random();
   const mk = (tube, glow, core) => {
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-      uniforms: { uColor: { value: color }, uTime: { value: 0 }, uSpeed: { value: speed }, uPhase: { value: phase }, uGlow: { value: glow }, uB: { value: 0 }, uCore: { value: core } },
+      uniforms: { uColor: { value: color }, uTime: { value: 0 }, uSpeed: { value: speed }, uPhase: { value: phase }, uGlow: { value: glow }, uB: { value: 0 }, uCore: { value: core }, uCenter: { value: ringCenter }, uReach: { value: 2 } },
       vertexShader: ringShader.vertexShader, fragmentShader: ringShader.fragmentShader
     });
     return new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 6, mobile ? 120 : 200), mat);
@@ -246,7 +262,9 @@ const KEY = 'pc-bloom';
 let bloom = Math.min(1, Math.max(0.18, parseFloat(localStorage.getItem(KEY)) || 0.18));
 let bloomS = bloom;
 let wasFull = bloom > 0.97;
-const nurture = (v) => { if (typeof restartLock !== 'undefined' && restartLock > 0) return; bloom = Math.min(1, bloom + v); };
+// How fast nurturing opens the lotus (1 = original speed; lower = slower bloom)
+const BLOOM_SPEED = 0.33;
+const nurture = (v) => { if (typeof restartLock !== 'undefined' && restartLock > 0) return; bloom = Math.min(1, bloom + v * BLOOM_SPEED); };
 setInterval(() => { try { localStorage.setItem(KEY, bloom.toFixed(3)); } catch (e) {} }, 1500);
 // Restart: close the lotus back up so it can bloom again
 const restartBtn = document.querySelector('.bloom-restart');
@@ -329,7 +347,7 @@ function tick() {
   nurture((Math.abs(velY) + Math.abs(velX)) * 0.02);
   bloom = Math.max(0.18, bloom - dt * 0.0025);       // very slow rest
   if (restartLock > 0) restartLock -= dt;
-  bloomS += (bloom - bloomS) * Math.min(1, dt * 1.5);
+  bloomS += (bloom - bloomS) * Math.min(1, dt * 0.8);   // petals unfold gently
   const b = bloomS;
 
   // Petals open and breathe
@@ -354,11 +372,15 @@ function tick() {
   hero.rotation.y = mouse.x * 0.25;
   hero.rotation.x = mouse.y * 0.15;
 
-  // Rings sweep 360° around the lotus, faster and brighter as it blooms
+  // Rings sweep 360° around the lotus, faster and brighter as it blooms,
+  // and widen smoothly as the petals open so they never cut through the flower
+  const ringScale = (lotusReach(b) + RING_GAP) / FULL_REACH;
+  spin.getWorldPosition(ringCenter).applyMatrix4(camera.matrixWorldInverse);
+  const reachView = lotusReach(b) * hero.scale.x;
   rings.forEach((r) => {
     r.ring.rotateOnAxis(r.axis, r.turn * dt * speed * (1 + b * 0.8));
-    r.ring.scale.setScalar(1 + Math.sin(t * 0.6 + r.wobble) * 0.015);
-    r.mats.forEach((m) => { m.uniforms.uTime.value = t * speed; m.uniforms.uB.value = b; });
+    r.ring.scale.setScalar(ringScale * (1 + (1 + Math.sin(t * 0.6 + r.wobble)) * 0.008));   // only breathes outward
+    r.mats.forEach((m) => { m.uniforms.uTime.value = t * speed; m.uniforms.uB.value = b; m.uniforms.uReach.value = reachView; });
   });
 
   // Sparkles: more of them the more it is nurtured; a burst when it fully blooms
