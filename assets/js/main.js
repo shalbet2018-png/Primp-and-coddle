@@ -103,6 +103,7 @@
             <li><a href="${window.waLink()}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
             <li><a href="mailto:${PC.email}">${PC.email}</a></li>
             <li><a href="${PC.instagram}" target="_blank" rel="noopener">Instagram @primpandcoddle</a></li>
+            <li><a href="${PC.facebook}" target="_blank" rel="noopener">Facebook · Primp &amp; Coddle</a></li>
             <li>${PC.hours}<br>${PC.hoursNote}</li>
           </ul>
         </div>

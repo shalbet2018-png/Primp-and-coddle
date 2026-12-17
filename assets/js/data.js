@@ -12,7 +12,8 @@ window.PC = {
   address: "Ground Floor, Aly's Centre, Westlands",
   addressLine2: 'Junction of Muthithi & Mpaka Road, Nairobi',
   tagline: 'Advanced Care. Radiant Results.',
-  instagram: 'https://www.instagram.com/primpandcoddle/'
+  instagram: 'https://www.instagram.com/primpandcoddle/',
+  facebook: 'https://www.facebook.com/PrimpandCoddle'
 };
 
 window.PC_MENU = [
